@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Supermarket price comparison</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #020617;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.1);
+      --accent-border: rgba(34, 197, 94, 0.25);
+      --border-subtle: rgba(148, 163, 184, 0.3);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%);
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+      font-weight: 650;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #020617 0, #020617 40%, #020617 100%);
+      border-radius: 18px;
+      border: 1px solid var(--accent-border);
+      box-shadow:
+        0 18px 45px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.8);
+      padding: 18px 18px 10px;
+      backdrop-filter: blur(18px);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 720px;
+      font-size: 0.9rem;
+    }
+
+    thead tr {
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7));
+    }
+
+    th, td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 550;
+      color: #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      backdrop-filter: blur(10px);
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    tbody tr:nth-child(odd) {
+      background: rgba(15, 23, 42, 0.4);
+    }
+
+    tbody tr:hover {
+      background: rgba(30, 64, 175, 0.28);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .label-col {
+      font-weight: 520;
+      color: #e5e7eb;
+    }
+
+    .name-col {
+      max-width: 360px;
+    }
+
+    .price-col {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .price-value {
+      display: inline-block;
+      min-width: 5.2rem;
+    }
+
+    .price-missing {
+      color: var(--muted);
+    }
+
+    .price-col .link-icon {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .price-col .link-icon:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 16px;
+      }
+
+      .card {
+        padding: 14px 12px 8px;
+      }
+
+      table {
+        min-width: 640px;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Supermarket price comparison</h1>
+      <p class="subtitle">Generated from your configured product list.</p>
+    </header>
+
+    <section class="card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Product label</th>
+              <th>Product</th>
+              <th style="text-align:right;">Aldi</th>
+              <th style="text-align:right;">Auchan</th>
+              <th style="text-align:right;">Continente</th>
+              <th style="text-align:right;">Pingo Doce</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite De Pastagem Meio Gordo Terra Nostra</td><td class='price-col aldi-col'><span class='price-value'>0,91 €</span> <a href="https://www.aldi.pt/oportunidades-da-semana/-a-partir-de-2-f-2-3/leite-de-pastagem-meio-gordo-4018-3-0.article.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite De Pastagem Uht Meio Gordo Terra Nostra</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-value'>1,07 €</span> <a href="https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais%E2%80%8B/leite/leite-meio-gordo-e-gordo%E2%80%8B/leite-de-pastagem-uht-meio-gordo-terra-nostra-822652.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Essencial Uht Meio Gordo Auchan</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-value'>0,31 €</span> <a href="https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-auchan-essencial-uht-meio-gordo-200ml/2148990.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Meio Gordo Com Rosca Milsani®</td><td class='price-col aldi-col'><span class='price-value'>0,86 €</span> <a href="https://www.aldi.pt/produtos/laticinios/leite-natas-e-ovos/leite-meio-gordo-com-rosca-2187-1-0.article.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Meio Gordo Fresco Vigor</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-value'>1,14 €</span> <a href="https://www.continente.pt/produto/leite-meio-gordo-fresco-vigor-vigor-2211038.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col pingo-col'><span class='price-value'>1,00 €</span> <a href="https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais%E2%80%8B/leite/leite-fresco%E2%80%8B/leite-meio-gordo-fresco-vigor-843768.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Meio Gordo Gresso</td><td class='price-col aldi-col'><span class='price-value'>0,87 €</span> <a href="https://www.aldi.pt/oportunidades-da-semana/-a-partir-de-2-f-23-2/leite-meio-gordo-7001253-3-0.article.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Meio Gordo Matinal</td><td class='price-col aldi-col'><span class='price-value'>1,00 €</span> <a href="https://www.aldi.pt/oportunidades-da-semana/-a-partir-de-2-f-23-2/leite-meio-gordo-663-3-0.article.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Meio Gordo Milsani®</td><td class='price-col aldi-col'><span class='price-value'>0,89 €</span> <a href="https://www.aldi.pt/produtos/laticinios/leite-natas-e-ovos/leite-meio-gordo-2127-1-0.article.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Meio Gordo Mimosa</td><td class='price-col aldi-col'><span class='price-value'>0,89 €</span> <a href="https://www.aldi.pt/oportunidades-da-semana/-a-partir-de-2-f-2-3/leite-meio-gordo-617-3-0.article.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Meio Gordo Pastagem Parmalat</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-value'>1,11 €</span> <a href="https://www.continente.pt/produto/leite-meio-gordo-pastagem-parmalat-parmalat-8271363.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Meio Gordo Sem Lactose Milsani®</td><td class='price-col aldi-col'><span class='price-value'>1,08 €</span> <a href="https://www.aldi.pt/produtos/laticinios/leite-natas-e-ovos/leite-meio-gordo-sem-lactose-636-1-0.article.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Meio Gordo Sem Lactose Mimosa</td><td class='price-col aldi-col'><span class='price-value'>1,14 €</span> <a href="https://www.aldi.pt/oportunidades-da-semana/-a-partir-de-2-f-2-3/leite-meio-gordo-sem-lactose-3611-3-0.article.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Meio Gordo À Mesa Em Portugal Açores Auchan</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-value'>0,87 €</span> <a href="https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-meio-gordo-auchan-a-mesa-em-portugal-acores-1l/3045094.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Pastagem Meio Gordo Terra Nostra</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-value'>1,07 €</span> <a href="https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-terra-nostra-pastagem-meio-gordo-1l/2351186.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Pasteurizado Especial Meio Gordo Vigor</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-value'>1,00 €</span> <a href="https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-do-dia/leite-vigor-pasteurizado-especial-meio-gordo-1l/69494.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Pasteurizado Meio Gordo Vigor</td><td class='price-col aldi-col'><span class='price-value'>1,00 €</span> <a href="https://www.aldi.pt/oportunidades-da-semana/-a-partir-de-2-f-23-2/leite-pasteurizado-meio-gordo-658-3-0.article.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Uht Meio Gordo Agros</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-value'>0,88 €</span> <a href="https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-agros-uht-meio-gordo-1l/11763.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col continente-col'><span class='price-value'>1,68 €</span> <a href="https://www.continente.pt/produto/leite-uht-meio-gordo-agros-agros-8596950.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Uht Meio Gordo Açores Continente</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-value'>0,87 €</span> <a href="https://www.continente.pt/produto/leite-uht-meio-gordo-acores-continente-continente-6927374.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Uht Meio Gordo Continente</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-value'>0,94 €</span> <a href="https://www.continente.pt/produto/leite-uht-meio-gordo-continente-continente-7062996.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Uht Meio Gordo Cãlcio Mimosa</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-value'>1,00 €</span> <a href="https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-mimosa-uht-meio-gordo-calcio-1l/2125781.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Uht Meio Gordo Gresso</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-value'>0,91 €</span> <a href="https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-uht-gresso-meio-gordo-1-l/3704142.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col continente-col'><span class='price-value'>0,87 €</span> <a href="https://www.continente.pt/produto/leite-uht-meio-gordo-gresso-gresso-7848880.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Uht Meio Gordo Matinal</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-value'>1,00 €</span> <a href="https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais%E2%80%8B/leite/leite-meio-gordo-e-gordo%E2%80%8B/leite-uht-meio-gordo-matinal-80918.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Uht Meio Gordo Mimosa</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-value'>0,90 €</span> <a href="https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-mimosa-uht-meio-gordo-1l/11885.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col continente-col'><span class='price-value'>1,00 €</span> <a href="https://www.continente.pt/produto/leite-uht-meio-gordo-mimosa-mimosa-2210946.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col pingo-col'><span class='price-value'>0,90 €</span> <a href="https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais%E2%80%8B/leite/leite-meio-gordo-e-gordo%E2%80%8B/leite-uht-meio-gordo-mimosa-41043.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Uht Meio Gordo Nova Açores</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-value'>0,98 €</span> <a href="https://www.continente.pt/produto/leite-uht-meio-gordo-nova-acores-nova-acores-5995504.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col pingo-col'><span class='price-value'>0,98 €</span> <a href="https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais%E2%80%8B/leite/leite-meio-gordo-e-gordo%E2%80%8B/leite-uht-meio-gordo-nova-acores-834449.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Uht Meio Gordo Pastagem Açores Milhafre</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-value'>0,89 €</span> <a href="https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais%E2%80%8B/leite/leite-meio-gordo-e-gordo%E2%80%8B/leite-uht-meio-gordo-pastagem-acores-milhafre-873246.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Uht Meio Gordo Pingo Doce</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-value'>0,86 €</span> <a href="https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais%E2%80%8B/leite/leite-meio-gordo-e-gordo%E2%80%8B/leite-uht-meio-gordo-pingo-doce-48150.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Uht Meio Gordo Sem Lactose Auchan</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-value'>1,08 €</span> <a href="https://www.auchan.pt/pt/alimentacao/produtos-lacteos/sem-lactose/leite-sem-lactose/leite-auchan-uht-meio-gordo-sem-lactose-1l/2490395.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Uht Meio Gordo Sem Lactose Gresso</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-value'>1,10 €</span> <a href="https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais%E2%80%8B/leite/leite-sem-lactose%E2%80%8B/leite-uht-meio-gordo-sem-lactose-gresso-948179.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Uht Meio Gordo Sem Lactose Mimosa</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-value'>1,14 €</span> <a href="https://www.continente.pt/produto/leite-uht-meio-gordo-sem-lactose-mimosa-mimosa-4064882.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col pingo-col'><span class='price-value'>1,29 €</span> <a href="https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais%E2%80%8B/leite/leite-sem-lactose%E2%80%8B/leite-uht-meio-gordo-sem-lactose--mimosa-574701.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Uht Meio Gordo Sem Lactose Pingo Doce</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-missing'>—</span></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-value'>1,08 €</span> <a href="https://www.pingodoce.pt/home/produtos/leite-e-bebidas-vegetais%E2%80%8B/leite/leite-sem-lactose%E2%80%8B/leite-uht-meio-gordo-sem-lactose-pingo-doce-977850.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td></tr><tr><td class='label-col'>leite_meio_gordo</td><td class='name-col'>Leite Uht Meio Gordo Slim Auchan</td><td class='price-col aldi-col'><span class='price-missing'>—</span></td><td class='price-col auchan-col'><span class='price-value'>0,86 €</span> <a href="https://www.auchan.pt/pt/alimentacao/produtos-lacteos/leites/leite-uht/leite-auchan-uht-meio-gordo-slim-1l/3010403.html" target="_blank" rel="noopener noreferrer" class="link-icon" aria-label="Abrir página do produto">↗</a></td><td class='price-col continente-col'><span class='price-missing'>—</span></td><td class='price-col pingo-col'><span class='price-missing'>—</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
